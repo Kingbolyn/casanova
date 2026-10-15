@@ -145,7 +145,7 @@ function PropertyCard({ property, className, priority = false }: PropertyCardPro
             <div style={{ display: 'flex', alignItems: 'flex-end' }}>
               <SpecOverlay label="BED"    value={features.bedrooms}  />
               <SpecOverlay label="BATH"   value={features.bathrooms} />
-              <SpecOverlay label="GARAGE" value={features.garages}   />
+              <SpecOverlay label="GARAGE" value={features.garages}   isLast />
               <span
                 className="font-body"
                 style={{
@@ -167,7 +167,7 @@ function PropertyCard({ property, className, priority = false }: PropertyCardPro
   )
 }
 
-function SpecOverlay({ label, value }: { label: string; value: number }) {
+function SpecOverlay({ label, value, isLast }: { label: string; value: number; isLast?: boolean }) {
   return (
     <div
       style={{
@@ -175,9 +175,9 @@ function SpecOverlay({ label, value }: { label: string; value: number }) {
         flexDirection: 'column',
         alignItems:    'center',
         gap:           '2px',
-        paddingRight:  '14px',
-        marginRight:   '14px',
-        borderRight:   '1px solid rgba(255,255,255,0.18)',
+        paddingRight:  isLast ? 0 : '14px',
+        marginRight:   isLast ? 0 : '14px',
+        borderRight:   isLast ? 'none' : '1px solid rgba(255,255,255,0.18)',
       }}
     >
       <span

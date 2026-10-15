@@ -1,8 +1,8 @@
 ﻿'use client'
 
-import { useRef, useEffect, useCallback } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
 import * as THREE from 'three'
-import { m } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { DUR, EASE } from '@/lib/motion'
 import { useFocusTrap } from '@/lib/hooks/useFocusTrap'
 
@@ -18,6 +18,7 @@ export function PanoramaViewer({ url, title, onClose }: PanoramaViewerProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const canvasRef    = useRef<HTMLDivElement>(null)
   const closeBtnRef  = useRef<HTMLButtonElement>(null)
+  const [loading, setLoading] = useState(true)
 
   useFocusTrap(containerRef, true)
 
@@ -58,7 +59,12 @@ export function PanoramaViewer({ url, title, onClose }: PanoramaViewerProps) {
 
     /* Sphere */
     const geometry = new THREE.SphereGeometry(500, 60, 40)
-    const texture  = new THREE.TextureLoader().load(url)
+    const texture  = new THREE.TextureLoader().load(
+      url,
+      () => { setLoading(false) },
+      undefined,
+      () => { setLoading(false) },
+    )
     texture.colorSpace = THREE.SRGBColorSpace
     const material = new THREE.MeshBasicMaterial({ map: texture, side: THREE.BackSide })
     const sphere   = new THREE.Mesh(geometry, material)
@@ -200,6 +206,41 @@ export function PanoramaViewer({ url, title, onClose }: PanoramaViewerProps) {
         style={{ zIndex: 1 }}
         aria-hidden="true"
       />
+
+      {/* Loading state — visible until texture resolves */}
+      <AnimatePresence>
+        {loading && (
+          <m.div
+            className="absolute inset-0 flex flex-col items-center justify-center"
+            style={{ zIndex: 15, backgroundColor: '#0a0a0a' }}
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            aria-live="polite"
+            aria-label="Loading immersive view"
+          >
+            <div
+              style={{
+                width:           '32px',
+                height:          '1px',
+                backgroundColor: 'var(--color-accent-base)',
+                opacity:         0.6,
+                marginBottom:    '14px',
+              }}
+              aria-hidden="true"
+            />
+            <p
+              style={{
+                fontSize:      'var(--text-xs)',
+                letterSpacing: 'var(--tracking-widest)',
+                color:         'rgba(255,255,255,0.3)',
+              }}
+            >
+              LOADING
+            </p>
+          </m.div>
+        )}
+      </AnimatePresence>
 
       {/* UI overlay */}
       <m.div
