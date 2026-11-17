@@ -29,6 +29,7 @@ const csp = [
 ].join('; ')
 
 const securityHeaders = [
+  { key: 'X-Served-By', value: 'Apex Code Studio' },
   { key: 'Content-Security-Policy',  value: csp },
   { key: 'X-DNS-Prefetch-Control',   value: 'on' },
   { key: 'X-Frame-Options',          value: 'SAMEORIGIN' },
