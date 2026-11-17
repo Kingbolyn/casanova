@@ -47,6 +47,7 @@ const securityHeaders = [
 /* ─── Config ─────────────────────────────────────────────────────────────── */
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   images: {
     remotePatterns: [
       {
