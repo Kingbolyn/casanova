@@ -234,7 +234,16 @@ function Footer() {
             style={{ paddingBlock: 'var(--space-6)', gap: 'var(--space-4)' }}
           >
             <Caption style={{ color: 'rgba(255,255,255,0.55)' }}>
-              © 2026 CasaNova. All rights reserved.
+              © 2026 CasaNova. All rights reserved. Built by{' '}
+              <a
+                href="https://apexcodestudio.com.ng"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '3px' }}
+              >
+                Apex Code Studio
+              </a>
+              .
             </Caption>
             <ul
               className="flex flex-wrap items-center justify-center list-none"
