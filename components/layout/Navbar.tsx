@@ -42,7 +42,7 @@ function Navbar() {
       <header
         className={cn(
           'fixed top-0 left-0 right-0',
-          scrolled ? 'bg-(--color-surface-white) shadow-(--shadow-2)' : 'bg-transparent'
+          scrolled ? 'bg-(--color-surface-white) shadow-(--shadow-2)' : 'bg-linear-to-b from-black/45 to-transparent'
         )}
         style={{
           zIndex: 'var(--z-nav)',
