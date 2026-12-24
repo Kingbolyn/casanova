@@ -158,23 +158,6 @@ export function ContactForm() {
             style={{ position: 'absolute', left: '-9999px', opacity: 0, pointerEvents: 'none' }}
           />
 
-          {errors.form && (
-            <div
-              role="alert"
-              style={{
-                padding: '0.875rem 1rem',
-                border: '1px solid var(--color-error-base)',
-                backgroundColor: 'var(--color-error-light)',
-                color: 'var(--color-error-base)',
-                fontSize: 'var(--text-sm)',
-                marginBottom: '1.5rem',
-                lineHeight: 1.5,
-              }}
-            >
-              {errors.form}
-            </div>
-          )}
-
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
             <div>
               <Input
@@ -249,6 +232,23 @@ export function ContactForm() {
               </p>
             )}
           </div>
+
+          {errors.form && (
+            <div
+              role="alert"
+              style={{
+                padding: '0.875rem 1rem',
+                border: '1px solid var(--color-error-base)',
+                backgroundColor: 'var(--color-error-light)',
+                color: 'var(--color-error-base)',
+                fontSize: 'var(--text-sm)',
+                marginBottom: '1.5rem',
+                lineHeight: 1.5,
+              }}
+            >
+              {errors.form}
+            </div>
+          )}
 
           <Button
             type="submit"
