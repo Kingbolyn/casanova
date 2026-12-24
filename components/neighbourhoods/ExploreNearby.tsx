@@ -82,7 +82,7 @@ function NearbyCard({
         <div
           className="absolute inset-0"
           style={{
-            background: 'linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.70) 100%)',
+            background: 'linear-gradient(to bottom, transparent 35%, rgba(0,0,0,0.62) 72%, rgba(0,0,0,0.82) 100%)',
           }}
           aria-hidden="true"
         />
