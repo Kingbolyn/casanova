@@ -64,7 +64,7 @@ export function LocationDiscovery({ activeNeighbourhood, propertyCounts, onSelec
               {/* Gradient */}
               <div
                 className="absolute inset-0"
-                style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.2) 55%, transparent 100%)' }}
+                style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.25) 100%)' }}
                 aria-hidden="true"
               />
 
