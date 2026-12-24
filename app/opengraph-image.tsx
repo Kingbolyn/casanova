@@ -23,7 +23,7 @@ export default function OGImage() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 20, marginBottom: 32 }}>
           <div style={{ width: 40, height: 1, background: '#C9A96E' }} />
           <span style={{ color: 'rgba(255,255,255,0.45)', fontSize: 13, letterSpacing: '0.2em', fontFamily: 'sans-serif' }}>
-            EXCEPTIONAL PROPERTIES
+            A CONCEPT BY APEX CODE STUDIO
           </span>
         </div>
 

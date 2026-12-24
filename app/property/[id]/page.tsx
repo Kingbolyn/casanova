@@ -12,7 +12,8 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
 import Link from 'next/link'
 import { BASE_URL, canonical } from '@/lib/seo'
-import { properties } from '@/lib/data/properties'
+import { neighbourhoodSlug, properties } from '@/lib/data/properties'
+import { neighbourhoods } from '@/lib/data/neighbourhoods'
 import { PropertyMap } from '@/components/property/PropertyMap'
 
 interface Props {
@@ -61,6 +62,8 @@ export default async function PropertyPage({ params }: Props) {
 
   const allImages = [property.media.hero, ...property.media.gallery]
   const { features, location } = property
+  const ownSlug = neighbourhoodSlug(location.neighbourhood)
+  const area = neighbourhoods.find((n) => ownSlug === n.slug || ownSlug.startsWith(`${n.slug}-`))
   const propertyUrl = canonical(`/property/${property.slug}`)
 
   const breadcrumb = {
@@ -77,7 +80,7 @@ export default async function PropertyPage({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'RealEstateListing',
     name: property.title,
-    description: property.description,
+    description: `Sample listing on a concept website. ${property.description}`,
     url: propertyUrl,
     image: allImages,
     address: {
@@ -143,12 +146,14 @@ export default async function PropertyPage({ params }: Props) {
                 className="block mb-4"
                 style={{ color: 'rgba(255,255,255,0.55)', letterSpacing: 'var(--tracking-widest)' }}
               >
-                <Link
-                  href={`/neighbourhoods/${location.neighbourhood.toLowerCase().replace(/\s+/g, '-')}`}
-                  style={{ color: 'inherit', textDecoration: 'none' }}
-                >
-                  {location.neighbourhood}
-                </Link>
+                {area ? (
+                  <Link
+                    href={`/neighbourhoods/${area.slug}`}
+                    style={{ color: 'inherit', textDecoration: 'none' }}
+                  >
+                    {location.neighbourhood}
+                  </Link>
+                ) : location.neighbourhood}
                 {' · '}{location.city} · {property.type}
               </Label>
               <Heading as={1} size="h1" color="inverse" className="mb-5">

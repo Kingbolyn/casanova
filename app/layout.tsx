@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: '%s | CasaNova',
   },
   description:
-    'Discover exceptional properties through an immersive experience designed to help you find not just a house, but a home that fits your life.',
+    'A concept property website by Apex Code Studio: an immersive way to find not just a house, but a home that fits your life.',
   keywords: ['luxury real estate', 'property discovery', 'homes', 'CasaNova'],
   authors: [{ name: 'Apex Code Studio' }],
   creator: 'Apex Code Studio',
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     siteName: 'CasaNova',
     title: 'CasaNova: Exceptional Properties',
     description:
-      'Discover exceptional properties through an immersive experience designed to help you find not just a house, but a home that fits your life.',
+      'A concept property website by Apex Code Studio: an immersive way to find not just a house, but a home that fits your life.',
   },
   twitter: {
     card: 'summary_large_image',

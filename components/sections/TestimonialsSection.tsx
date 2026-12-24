@@ -13,7 +13,7 @@ const steps = [
   {
     number: '02',
     title:  'Speak with an advisor',
-    body:   'We respond within 24 hours. An advisor will contact you directly — no automated sequences, no call centres. A single person who knows the property and understands your needs.',
+    body:   'An advisor contacts you directly, with no automated sequences and no call centres. A single person who knows the property and understands your needs.',
   },
   {
     number: '03',
@@ -69,7 +69,7 @@ function TestimonialsSection() {
         <FadeIn direction="up" delay={0.3}>
           <div style={{ marginTop: 'var(--space-16)', paddingTop: 'var(--space-10)', borderTop: '1px solid var(--color-border-subtle)' }}>
             <Caption color="secondary" style={{ lineHeight: 1.7 }}>
-              All enquiries are handled confidentially. We do not share your details with third parties. Response times may vary during peak periods but we commit to replying within one business day.
+              This is how the service is designed to work. CasaNova is a concept site, so no advisor will call and no viewing will be booked.
             </Caption>
           </div>
         </FadeIn>

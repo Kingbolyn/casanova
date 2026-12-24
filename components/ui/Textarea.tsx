@@ -32,13 +32,13 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textare
         id={inputId}
         className={cn(
           'w-full min-h-[120px] px-4 py-3 font-body text-base resize-y',
-          'bg-[--color-surface-white] text-[--color-text-primary]',
-          'border border-[--color-border-default] rounded-[--radius-sm]',
-          'placeholder:text-[--color-text-disabled]',
+          'bg-(--color-surface-white) text-(--color-text-primary)',
+          'border border-(--color-border-default) rounded-(--radius-sm)',
+          'placeholder:text-(--color-text-disabled)',
           'transition-colors',
-          'focus:outline-none focus:border-[--color-border-accent]',
+          'focus:outline-none focus:border-(--color-border-accent)',
           'disabled:opacity-40 disabled:cursor-not-allowed',
-          error ? 'border-[--color-error-base]' : '',
+          error ? 'border-(--color-error-base)' : '',
           className
         )}
         style={{

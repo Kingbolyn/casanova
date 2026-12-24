@@ -80,8 +80,8 @@ function Modal({
           >
             <m.div
               className={cn(
-                'relative w-full rounded-[--radius-lg] overflow-hidden',
-                'shadow-[--shadow-6]',
+                'relative w-full rounded-(--radius-lg) overflow-hidden',
+                'shadow-(--shadow-6)',
                 className
               )}
               style={{
@@ -109,7 +109,7 @@ function Modal({
                   </h2>
                   <button
                     onClick={onClose}
-                    className="flex items-center justify-center w-8 h-8 rounded-[--radius-sm] transition-colors hover:bg-[--color-surface-light]"
+                    className="flex items-center justify-center w-8 h-8 rounded-(--radius-sm) transition-colors hover:bg-(--color-surface-light)"
                     style={{ transitionDuration: 'var(--duration-fast)', color: 'var(--color-text-tertiary)' }}
                     aria-label="Close"
                   >

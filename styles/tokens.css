@@ -297,6 +297,7 @@
   --color-text-subtle:       var(--color-text-tertiary);
 
   /* Typography aliases - --text-* → --type-* */
+  --type-xs:    var(--type-caption);    /* 12px - used by footer, breadcrumb */
   --text-xs:    var(--type-caption);    /* 12px */
   --text-sm:    var(--type-small);      /* 14px */
   --text-base:  var(--type-base);       /* 16px */

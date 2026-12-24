@@ -90,7 +90,7 @@ export function ContactForm() {
         return
       }
 
-      setErrors({ form: data.error ?? 'Something went wrong. Please try again or email us directly.' })
+      setErrors({ form: data.error ?? 'Something went wrong. Please try again later.' })
       setStatus('error')
 
     } catch {
@@ -128,7 +128,7 @@ export function ContactForm() {
             Message received
           </p>
           <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', maxWidth: '40ch', lineHeight: 1.7 }}>
-            We&apos;ll be in touch within 24 hours.
+            Thank you. CasaNova is a concept site, so no advisor will follow up.
           </p>
         </m.div>
       ) : (
@@ -254,7 +254,7 @@ export function ContactForm() {
           </Button>
 
           <p style={{ fontSize: 'var(--type-caption)', color: 'var(--color-text-muted)', marginTop: '1rem', lineHeight: 'var(--leading-normal)' }}>
-            We typically respond within 24 hours. Your details are kept strictly private.
+            This is a concept site, so no advisor will follow up.
           </p>
         </m.form>
       )}

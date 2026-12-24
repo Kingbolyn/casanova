@@ -8,7 +8,7 @@ import { FadeIn } from '@/components/motion/FadeIn'
 const values = [
   {
     title: 'Trust',
-    body:  'We never misrepresent. Every detail we share is accurate, verified, and presented with complete transparency.',
+    body:  'Say what is true and say it plainly. CasaNova is a concept, so the homes and prices on this site are samples.',
   },
   {
     title: 'Restraint',
@@ -28,17 +28,17 @@ function CompanyIntro() {
 
           {/* Left - image */}
           <FadeIn direction="right" delay={0.1}>
-            <div className="relative rounded-[--radius-lg] overflow-hidden" style={{ aspectRatio: '4 / 5' }}>
+            <div className="relative rounded-(--radius-lg) overflow-hidden" style={{ aspectRatio: '4 / 5' }}>
               <Image
                 src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80"
-                alt="CasaNova team working with a client"
+                alt="Exterior of a modern villa beside a pool"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
               {/* Accent block */}
               <div
-                className="absolute -bottom-4 -right-4 w-32 h-32 rounded-[--radius-lg]"
+                className="absolute -bottom-4 -right-4 w-32 h-32 rounded-(--radius-lg)"
                 style={{ backgroundColor: 'var(--color-accent-base)', zIndex: -1 }}
               />
             </div>
@@ -47,13 +47,13 @@ function CompanyIntro() {
           {/* Right - copy */}
           <FadeIn direction="left" delay={0.2}>
             <Label color="tertiary" className="block mb-6">
-              Who we are
+              The idea
             </Label>
             <Heading as={2} size="h2" className="mb-8">
               Built on the belief that every home has a story worth telling.
             </Heading>
             <Body size="lg" color="secondary" className="mb-10">
-              CasaNova was founded on a single conviction: that finding a home should feel as significant as living in one. We work with a deliberate portfolio of exceptional properties, and an even more deliberate approach to presenting them.
+              CasaNova is a concept built on a single conviction: that finding a home should feel as significant as living in one. It imagines a deliberate portfolio of exceptional homes, and an even more deliberate way of presenting them.
             </Body>
 
             <Divider variant="subtle" className="mb-10" />

@@ -47,7 +47,7 @@ export default function TermsPage() {
           <FadeIn direction="up">
             <LegalSection title="1. Acceptance of terms">
               <p>
-                By accessing or using the CasaNova platform at casanova.ng (the "Platform"), you agree
+                By accessing or using the CasaNova website (the &ldquo;Platform&rdquo;), you agree
                 to be bound by these Terms of Service. If you do not agree, please do not use the Platform.
                 These terms apply to all visitors, enquirers, and registered users.
               </p>
@@ -55,15 +55,14 @@ export default function TermsPage() {
 
             <LegalSection title="2. Nature of the service">
               <p>
-                CasaNova is an information and discovery platform. We present residential properties
-                for viewing and enquiry. We are not a party to any transaction between buyer and seller
+                CasaNova is a concept website by Apex Code Studio. The homes, prices and addresses on it are
+                samples, and none of them is for sale or rent. We are not a party to any transaction between buyer and seller
                 or landlord and tenant. All property transactions are conducted directly between the
                 relevant parties and are governed by applicable Nigerian property law.
               </p>
               <p>
-                Property details, pricing, and availability are provided in good faith but are subject
-                to change without notice. CasaNova makes no warranties regarding the accuracy or
-                completeness of any property listing.
+                Property details, pricing, and availability are invented to show how the site works, and
+                should not be relied on.
               </p>
             </LegalSection>
 
@@ -90,10 +89,9 @@ export default function TermsPage() {
                 derivative works without express written consent.
               </p>
               <p>
-                Property photography is used under licence from respective photographers and property
-                owners. Enquiries about specific image rights should be directed to{' '}
-                <a href="mailto:hello@casanova.ng" style={{ color: 'var(--color-accent-base)' }}>
-                  hello@casanova.ng
+                Property photography comes from Unsplash and does not show the sample homes. Enquiries about specific image rights should be directed to{' '}
+                <a href="mailto:hello@apexcodestudio.com.ng" style={{ color: 'var(--color-accent-base)' }}>
+                  hello@apexcodestudio.com.ng
                 </a>.
               </p>
             </LegalSection>
@@ -108,7 +106,7 @@ export default function TermsPage() {
 
             <LegalSection title="6. Disclaimers">
               <p>
-                The Platform is provided "as is" without warranties of any kind, express or implied.
+                The Platform is provided &ldquo;as is&rdquo; without warranties of any kind, express or implied.
                 CasaNova does not warrant that the Platform will be uninterrupted, error-free, or free
                 of viruses or other harmful components. Property valuations, rental estimates, and
                 investment commentary are illustrative only and do not constitute financial advice.
@@ -142,8 +140,8 @@ export default function TermsPage() {
             <LegalSection title="10. Contact">
               <p>
                 For questions about these terms, contact us at{' '}
-                <a href="mailto:hello@casanova.ng" style={{ color: 'var(--color-accent-base)' }}>
-                  hello@casanova.ng
+                <a href="mailto:hello@apexcodestudio.com.ng" style={{ color: 'var(--color-accent-base)' }}>
+                  hello@apexcodestudio.com.ng
                 </a>.
               </p>
             </LegalSection>

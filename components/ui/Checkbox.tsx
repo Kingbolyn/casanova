@@ -36,11 +36,11 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
           <span
             className={cn(
               'flex items-center justify-center w-5 h-5 transition-colors',
-              'border rounded-[--radius-xs]',
-              'peer-focus-visible:ring-2 peer-focus-visible:ring-[--color-border-accent] peer-focus-visible:ring-offset-1',
+              'border rounded-(--radius-xs)',
+              'peer-focus-visible:ring-2 peer-focus-visible:ring-(--color-border-accent) peer-focus-visible:ring-offset-1',
               error
-                ? 'border-[--color-error-base]'
-                : 'border-[--color-border-default] peer-checked:border-[--color-primary-base] peer-checked:bg-[--color-primary-base]',
+                ? 'border-(--color-error-base)'
+                : 'border-(--color-border-default) peer-checked:border-(--color-primary-base) peer-checked:bg-(--color-primary-base)',
               'peer-disabled:opacity-40 peer-disabled:cursor-not-allowed',
             )}
             style={{ transitionDuration: 'var(--duration-fast)', transitionTimingFunction: 'var(--ease-architectural)' }}

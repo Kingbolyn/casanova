@@ -7,7 +7,7 @@ import { StaggerChildren, StaggerItem } from '@/components/motion/StaggerChildre
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'CasaNova was built on a single belief: property discovery begins with emotion, not transaction.',
+  description: 'CasaNova is a concept property website by Apex Code Studio, built on a single belief: property discovery begins with emotion, not transaction.',
   alternates: { canonical: '/about' },
   openGraph: {
     title: 'About CasaNova',
@@ -36,12 +36,12 @@ const PRINCIPLES = [
   {
     number: '03',
     title: 'Trust through honesty',
-    body: 'We represent properties as they are. Precise descriptions, accurate photography, and clear pricing. A client who feels deceived once is lost permanently.',
+    body: 'Properties should be shown as they are: precise descriptions, accurate photography, and clear pricing. A client who feels deceived once is lost permanently.',
   },
   {
     number: '04',
     title: 'Permanence over trend',
-    body: 'We select properties built to endure: architecturally, structurally, and locationally. The properties we carry today will still be exceptional in twenty years.',
+    body: 'The portfolio favours homes built to endure: architecturally, structurally, and in where they stand.',
   },
 ]
 
@@ -79,7 +79,7 @@ export default function AboutPage() {
               People searching for homes imagine futures, not compare specs. They evaluate environments, lifestyles, possibilities, and experiences. CasaNova was built to respect this emotional process: to help visitors experience properties before evaluating them.
             </Body>
             <Body size="lg" color="secondary" style={{ lineHeight: 1.8 }}>
-              We operate across Lagos and Abuja, representing a curated portfolio of exceptional homes, each chosen for its architectural distinction, location quality, and permanent value. We are not volume dealers. We carry fewer properties than most agencies and know each one intimately.
+              It is a concept by Apex Code Studio, not a trading estate agency. The homes, prices and addresses are samples, set in Lagos, Abuja and Port Harcourt to show how a small, carefully chosen portfolio could be presented.
             </Body>
           </FadeIn>
         </Container>
@@ -122,7 +122,7 @@ export default function AboutPage() {
         <Container width="narrow">
           <FadeIn direction="up">
             <Body size="lg" color="secondary" style={{ lineHeight: 1.8, fontStyle: 'italic' }}>
-              We do not measure success by volume. We measure it by the quality of every client relationship and the permanence of every property we carry. That standard does not require a number beside it.
+              Success here would not be measured by volume. It would be measured by the quality of each client relationship and the permanence of each home. That standard does not require a number beside it.
             </Body>
           </FadeIn>
         </Container>

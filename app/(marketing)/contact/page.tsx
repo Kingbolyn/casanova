@@ -6,7 +6,7 @@ import { Heading, Body, Label } from '@/components/ui/Typography'
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: "Speak with our team about a property, a viewing, or anything else. We're here to help you find the home that fits your life.",
+  description: "The contact page of CasaNova, a concept property website by Apex Code Studio. The homes are samples.",
   alternates: { canonical: '/contact' },
   openGraph: {
     title: 'Contact CasaNova',
@@ -47,7 +47,7 @@ export default function ContactPage() {
             className="mt-4"
             style={{ color: 'rgba(255,255,255,0.55)', maxWidth: '48ch' }}
           >
-            We respond to every enquiry personally. Tell us what you are looking for and we will connect you with the right advisor.
+            The contact experience, as it would work for a real agency. CasaNova is a concept, so the homes are samples and no advisor is waiting.
           </Body>
         </Container>
       </Section>
@@ -65,7 +65,7 @@ export default function ContactPage() {
                   className="block mb-6"
                   style={{ color: 'var(--color-text-muted)', letterSpacing: 'var(--tracking-widest)' }}
                 >
-                  Your advisor
+                  Sample advisor
                 </Label>
 
                 {/* Avatar placeholder — replaced with real photo when advisor is confirmed */}
@@ -104,57 +104,8 @@ export default function ContactPage() {
                 style={{ width: '100%', height: '1px', backgroundColor: 'var(--color-border-base)', marginBottom: '2.5rem' }}
               />
 
-              {/* Contact details */}
+              {/* Coverage */}
               <div className="flex flex-col" style={{ gap: '1.5rem', marginBottom: '2.5rem' }}>
-                {/* Email */}
-                <div>
-                  <Label
-                    className="block mb-1"
-                    style={{ color: 'var(--color-text-muted)', letterSpacing: 'var(--tracking-widest)', fontSize: 'var(--text-xs)' }}
-                  >
-                    Email
-                  </Label>
-                  <a
-                    href="mailto:hello@casanova.ng"
-                    style={{
-                      fontFamily:     'var(--font-body)',
-                      fontSize:       'var(--text-sm)',
-                      color:          'var(--color-text-primary)',
-                      textDecoration: 'none',
-                      borderBottom:   '1px solid var(--color-border-base)',
-                      paddingBottom:  '1px',
-                      transition:     'border-color var(--dur-micro) var(--ease-standard)',
-                    }}
-                  >
-                    hello@casanova.ng
-                  </a>
-                </div>
-
-                {/* Phone */}
-                <div>
-                  <Label
-                    className="block mb-1"
-                    style={{ color: 'var(--color-text-muted)', letterSpacing: 'var(--tracking-widest)', fontSize: 'var(--text-xs)' }}
-                  >
-                    Phone
-                  </Label>
-                  <a
-                    href="tel:+2348000000000"
-                    style={{
-                      fontFamily:     'var(--font-body)',
-                      fontSize:       'var(--text-sm)',
-                      color:          'var(--color-text-primary)',
-                      textDecoration: 'none',
-                      borderBottom:   '1px solid var(--color-border-base)',
-                      paddingBottom:  '1px',
-                      transition:     'border-color var(--dur-micro) var(--ease-standard)',
-                    }}
-                  >
-                    +234 (0) 800 000 0000
-                  </a>
-                </div>
-
-                {/* Coverage */}
                 <div>
                   <Label
                     className="block mb-1"
@@ -163,7 +114,7 @@ export default function ContactPage() {
                     Coverage
                   </Label>
                   <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-primary)' }}>
-                    Lagos · Abuja · Pan-Nigeria
+                    Lagos · Abuja · Port Harcourt
                   </p>
                 </div>
               </div>
@@ -182,7 +133,7 @@ export default function ContactPage() {
                   style={{ width: '2px', height: '100%', minHeight: '48px', backgroundColor: 'var(--color-accent-base)', flexShrink: 0, marginTop: '2px' }}
                 />
                 <Body size="sm" color="secondary" style={{ lineHeight: 1.7 }}>
-                  We respond to every message personally within one business day. For urgent enquiries, call us directly.
+                  CasaNova is a concept site designed and built by Apex Code Studio. A real agency would show its own team, email and phone number here.
                 </Body>
               </div>
             </div>

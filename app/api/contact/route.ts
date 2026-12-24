@@ -78,9 +78,11 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   })
 
   // 8. Send via Resend
-  const resend = new Resend(process.env.RESEND_API_KEY)
+  // Resend reports a rejected email in `error` instead of throwing, and the client
+  // throws when the key is missing. Both must reach the visitor as a failure.
   try {
-    await resend.emails.send({
+    const resend = new Resend(process.env.RESEND_API_KEY)
+    const { error } = await resend.emails.send({
       from:     'CasaNova <contact@casanova.ng>',
       to:       [CONTACT_EMAIL],
       replyTo:  email,
@@ -88,10 +90,11 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       html:     contactEmailHtml({ name, email, subject, message, timestamp }),
       text:     contactEmailText({ name, email, subject, message, timestamp }),
     })
+    if (error) throw new Error(`${error.name}: ${error.message}`)
   } catch (err) {
     console.error('[contact/route] Resend error:', err)
     return NextResponse.json(
-      { success: false, error: 'Failed to send your message. Please try again or email us directly.' },
+      { success: false, error: 'Your message was not sent. Please try again later.' },
       { status: 502 }
     )
   }

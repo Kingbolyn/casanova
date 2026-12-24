@@ -8,22 +8,22 @@ export default function NotFound() {
   return (
     <Section
       spacing="xl"
-      bg="default"
+      bg="primary"
       className="flex items-center"
       style={{ minHeight: '100dvh' } as React.CSSProperties}
     >
       <Container width="narrow">
-        <Label color="tertiary" className="block mb-6">
+        <Label className="block mb-6" style={{ color: 'rgba(255,255,255,0.45)' }}>
           404: Page Not Found
         </Label>
-        <Heading as={1} size="h2" className="mb-6">
+        <Heading as={1} size="h2" color="inverse" className="mb-6">
           This page doesn&apos;t exist.
         </Heading>
-        <Body size="lg" color="secondary" className="mb-10">
+        <Body size="lg" className="mb-10" style={{ color: 'rgba(255,255,255,0.55)' }}>
           The property or page you&apos;re looking for may have moved, or the link may be incorrect.
         </Body>
         <Link href="/">
-          <Button variant="primary" size="lg">
+          <Button variant="accent" size="lg">
             Return Home
           </Button>
         </Link>

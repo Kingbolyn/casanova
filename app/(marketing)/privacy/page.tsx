@@ -47,11 +47,10 @@ export default function PrivacyPage() {
           <FadeIn direction="up">
             <LegalSection title="1. Who we are">
               <p>
-                CasaNova is a luxury real estate discovery platform operating in Lagos and Abuja, Nigeria,
-                operated by Apex Code Studio. We connect prospective buyers and tenants with exceptional
-                residential properties. Our registered contact email is{' '}
-                <a href="mailto:hello@casanova.ng" style={{ color: 'var(--color-accent-base)' }}>
-                  hello@casanova.ng
+                CasaNova is a concept website designed, built and run by Apex Code Studio. It is not an
+                estate agency, and the homes shown on it are samples. Our contact email is{' '}
+                <a href="mailto:hello@apexcodestudio.com.ng" style={{ color: 'var(--color-accent-base)' }}>
+                  hello@apexcodestudio.com.ng
                 </a>.
               </p>
             </LegalSection>
@@ -126,8 +125,8 @@ export default function PrivacyPage() {
               </ul>
               <p>
                 To exercise any of these rights, contact us at{' '}
-                <a href="mailto:hello@casanova.ng" style={{ color: 'var(--color-accent-base)' }}>
-                  hello@casanova.ng
+                <a href="mailto:hello@apexcodestudio.com.ng" style={{ color: 'var(--color-accent-base)' }}>
+                  hello@apexcodestudio.com.ng
                 </a>.
               </p>
             </LegalSection>
@@ -150,8 +149,8 @@ export default function PrivacyPage() {
             <LegalSection title="10. Contact">
               <p>
                 Questions or concerns about this policy should be addressed to:{' '}
-                <a href="mailto:hello@casanova.ng" style={{ color: 'var(--color-accent-base)' }}>
-                  hello@casanova.ng
+                <a href="mailto:hello@apexcodestudio.com.ng" style={{ color: 'var(--color-accent-base)' }}>
+                  hello@apexcodestudio.com.ng
                 </a>
               </p>
             </LegalSection>

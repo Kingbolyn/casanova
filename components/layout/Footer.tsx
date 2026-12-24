@@ -87,7 +87,7 @@ function Footer() {
       >
         <div className="container-content">
           <div
-            className="flex flex-col sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col md:flex-row md:items-center md:justify-between"
             style={{ gap: 'var(--space-8)' }}
           >
             <div>
@@ -111,7 +111,7 @@ function Footer() {
                   lineHeight: 1.6,
                 }}
               >
-                An advisor responds within one business day.
+                A concept property site. The homes shown are samples.
               </p>
             </div>
             <div
@@ -172,22 +172,15 @@ function Footer() {
             {/* Contact details */}
             <ul className="flex flex-col list-none" style={{ gap: '0.625rem' }} role="list">
               <li>
-                <a
-                  href="mailto:hello@casanova.ng"
-                  className="footer-contact-link"
-                  aria-label="Email CasaNova"
+                <span
+                  style={{
+                    fontSize:   'var(--type-caption)',
+                    color:      'rgba(255,255,255,0.7)',
+                    fontFamily: 'var(--font-body)',
+                  }}
                 >
-                  hello@casanova.ng
-                </a>
-              </li>
-              <li>
-                <a
-                  href="tel:+2348000000000"
-                  className="footer-contact-link"
-                  aria-label="Call CasaNova"
-                >
-                  +234 (0) 800 000 0000
-                </a>
+                  A concept by Apex Code Studio
+                </span>
               </li>
               <li>
                 <span
@@ -197,7 +190,7 @@ function Footer() {
                     fontFamily: 'var(--font-body)',
                   }}
                 >
-                  Lagos &amp; Abuja, Nigeria
+                  Sample homes in Lagos, Abuja and Port Harcourt
                 </span>
               </li>
             </ul>
@@ -234,7 +227,7 @@ function Footer() {
             style={{ paddingBlock: 'var(--space-6)', gap: 'var(--space-4)' }}
           >
             <Caption style={{ color: 'rgba(255,255,255,0.55)' }}>
-              © 2026 CasaNova. All rights reserved. Built by{' '}
+              © 2026 CasaNova, a concept website. Designed and built by{' '}
               <a
                 href="https://apexcodestudio.com.ng"
                 target="_blank"

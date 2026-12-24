@@ -63,7 +63,7 @@ export default function CookiesPage() {
                   and cannot be disabled through our banner. They include:
                 </p>
                 <CookieTable rows={[
-                  ['casanova_consent', 'Stores your cookie consent preference', 'casanova.ng', '12 months'],
+                  ['casanova_consent', 'Stores your cookie consent preference', 'This website', '12 months'],
                 ]} />
               </div>
 
@@ -74,8 +74,8 @@ export default function CookiesPage() {
                   All data is anonymised and aggregated.
                 </p>
                 <CookieTable rows={[
-                  ['_ga', 'Google Analytics client ID', 'casanova.ng', '2 years'],
-                  ['_ga_*', 'Google Analytics session', 'casanova.ng', '2 years'],
+                  ['_ga', 'Google Analytics client ID', 'This website', '2 years'],
+                  ['_ga_*', 'Google Analytics session', 'This website', '2 years'],
                 ]} />
               </div>
             </LegalSection>
@@ -113,7 +113,7 @@ export default function CookiesPage() {
                   rel="noopener noreferrer"
                   style={{ color: 'var(--color-accent-base)' }}
                 >
-                  Google's Privacy Policy
+                  Google&apos;s Privacy Policy
                 </a>.
                 We use IP anonymisation and have disabled data sharing with Google advertising products.
               </p>
@@ -129,8 +129,8 @@ export default function CookiesPage() {
             <LegalSection title="7. Contact">
               <p>
                 Questions about our use of cookies can be directed to{' '}
-                <a href="mailto:hello@casanova.ng" style={{ color: 'var(--color-accent-base)' }}>
-                  hello@casanova.ng
+                <a href="mailto:hello@apexcodestudio.com.ng" style={{ color: 'var(--color-accent-base)' }}>
+                  hello@apexcodestudio.com.ng
                 </a>.
               </p>
             </LegalSection>

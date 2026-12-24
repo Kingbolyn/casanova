@@ -108,7 +108,7 @@ function EnquiryForm({ propertyTitle, propertyId, priceLabel }: EnquiryFormProps
         return
       }
 
-      setErrors({ form: data.error ?? 'Something went wrong. Please try again or contact us directly.' })
+      setErrors({ form: data.error ?? 'Something went wrong. Please try again later.' })
       setState('error')
 
     } catch {
@@ -161,7 +161,7 @@ function EnquiryForm({ propertyTitle, propertyId, priceLabel }: EnquiryFormProps
               </div>
               <Heading as={4} size="h5" className="mb-2">Enquiry sent</Heading>
               <Body size="sm" color="secondary">
-                We&apos;ll be in touch within 24 hours to arrange a viewing.
+                Thank you. CasaNova is a concept site and this home is a sample, so no viewing will be booked.
               </Body>
             </m.div>
           ) : (
@@ -319,7 +319,7 @@ function EnquiryForm({ propertyTitle, propertyId, priceLabel }: EnquiryFormProps
               </Button>
 
               <p style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)', textAlign: 'center', lineHeight: 1.5 }}>
-                By submitting you agree to our privacy policy. We will not share your details with third parties.
+                This is a concept site and this home is a sample, so no viewing will be booked.
               </p>
             </m.form>
           )}

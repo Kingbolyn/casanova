@@ -496,4 +496,16 @@ export const properties: Property[] = [
 
 ]
 
+export function neighbourhoodSlug(name: string): string {
+  return name.toLowerCase().replace(/\s+/g, '-')
+}
+
+/** Homes that belong to a neighbourhood page. "Lekki Phase 1" and "Lekki Peninsula" both sit under "lekki". */
+export function propertiesInNeighbourhood(slug: string): Property[] {
+  return properties.filter((p) => {
+    const own = neighbourhoodSlug(p.location.neighbourhood)
+    return own === slug || own.startsWith(`${slug}-`)
+  })
+}
+
 export const featuredProperties = properties.filter((p) => p.featured)

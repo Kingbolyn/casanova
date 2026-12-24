@@ -14,7 +14,7 @@ import { EverydayEssentials } from '@/components/neighbourhoods/EverydayEssentia
 import { ExploreNearby } from '@/components/neighbourhoods/ExploreNearby'
 import { NeighbourhoodAdvisorCTA } from '@/components/neighbourhoods/NeighbourhoodAdvisorCTA'
 import { neighbourhoods } from '@/lib/data/neighbourhoods'
-import { properties } from '@/lib/data/properties'
+import { propertiesInNeighbourhood } from '@/lib/data/properties'
 import { BASE_URL, canonical } from '@/lib/seo'
 
 export const dynamic = 'force-static'
@@ -50,10 +50,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-function toSlug(name: string) {
-  return name.toLowerCase().replace(/\s+/g, '-')
-}
-
 export default async function NeighbourhoodPage({ params }: Props) {
   const { slug } = await params
   const n = neighbourhoods.find((x) => x.slug === slug)
@@ -61,9 +57,7 @@ export default async function NeighbourhoodPage({ params }: Props) {
 
   const pageUrl = canonical(`/neighbourhoods/${n.slug}`)
 
-  const neighbourhoodProperties = properties.filter(
-    (p) => toSlug(p.location.neighbourhood) === slug,
-  )
+  const neighbourhoodProperties = propertiesInNeighbourhood(slug)
 
   const breadcrumb = {
     '@context': 'https://schema.org',

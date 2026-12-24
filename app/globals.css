@@ -65,32 +65,66 @@
 
 }
 
-/* ─── Reset & Base ──────────────────────────────────────────────────────── */
+/* Element defaults live in the base layer so Tailwind utilities can override them.
+   Outside a layer, `* { margin: 0; padding: 0 }` and `button { background: none }`
+   beat every spacing, border and fill utility on the site. */
+@layer base {
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+  /* ─── Reset & Base ──────────────────────────────────────────────────────── */
 
-html {
-  font-size: 16px;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  scroll-behavior: smooth;
-}
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-body {
-  font-family: var(--font-body);
-  font-size: var(--type-base);
-  font-weight: var(--weight-regular);
-  line-height: var(--leading-relaxed);
-  color: var(--color-text-primary);
-  background-color: var(--color-surface-off-white);
-  min-height: 100dvh;
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: var(--type-base);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-primary);
+    background-color: var(--color-surface-off-white);
+    min-height: 100dvh;
+  }
+
+  /* ─── Typography Defaults ───────────────────────────────────────────────── */
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: var(--weight-light);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-text-primary);
+  }
+
+  h1 { font-size: var(--type-h1);      line-height: var(--leading-none);  }
+  h2 { font-size: var(--type-h2);      line-height: var(--leading-tight); }
+  h3 { font-size: var(--type-h3);      line-height: var(--leading-tight); }
+  h4 { font-size: var(--type-h4);      line-height: var(--leading-snug);  }
+  h5 { font-size: var(--type-h5);      line-height: var(--leading-snug);  }
+  h6 { font-size: var(--type-h6);      line-height: var(--leading-snug);  }
+
+  p {
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+    max-width: var(--prose-base);
+  }
+
+  a   { color: inherit; text-decoration: none; }
+  img, video { display: block; max-width: 100%; }
+  button { cursor: pointer; border: none; background: none; font-family: inherit; }
+  input, textarea, select { font-family: inherit; }
+
 }
 
 /* ─── Focus ─────────────────────────────────────────────────────────────── */
@@ -121,33 +155,6 @@ body {
 ::-webkit-scrollbar-track  { background: var(--color-surface-light); }
 ::-webkit-scrollbar-thumb  { background: var(--color-border-default); border-radius: var(--radius-full); }
 ::-webkit-scrollbar-thumb:hover { background: var(--color-border-strong); }
-
-/* ─── Typography Defaults ───────────────────────────────────────────────── */
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-  font-weight: var(--weight-light);
-  letter-spacing: var(--tracking-tight);
-  color: var(--color-text-primary);
-}
-
-h1 { font-size: var(--type-h1);      line-height: var(--leading-none);  }
-h2 { font-size: var(--type-h2);      line-height: var(--leading-tight); }
-h3 { font-size: var(--type-h3);      line-height: var(--leading-tight); }
-h4 { font-size: var(--type-h4);      line-height: var(--leading-snug);  }
-h5 { font-size: var(--type-h5);      line-height: var(--leading-snug);  }
-h6 { font-size: var(--type-h6);      line-height: var(--leading-snug);  }
-
-p {
-  color: var(--color-text-secondary);
-  line-height: var(--leading-relaxed);
-  max-width: var(--prose-base);
-}
-
-a   { color: inherit; text-decoration: none; }
-img, video { display: block; max-width: 100%; }
-button { cursor: pointer; border: none; background: none; font-family: inherit; }
-input, textarea, select { font-family: inherit; }
 
 /* ─── Reduced Motion ────────────────────────────────────────────────────── */
 

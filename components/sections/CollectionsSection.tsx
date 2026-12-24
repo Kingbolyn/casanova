@@ -34,7 +34,7 @@ function CollectionsSection() {
                   <article>
                     {/* Image */}
                     <div
-                      className="relative overflow-hidden rounded-[--radius-lg] mb-6"
+                      className="relative overflow-hidden rounded-(--radius-lg) mb-6"
                       style={{ aspectRatio: '3 / 4' }}
                     >
                       <m.div

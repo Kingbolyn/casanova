@@ -9,7 +9,7 @@ import { Label, Caption } from '@/components/ui/Typography'
 const pillars = [
   {
     title: 'Curated Selection',
-    body:  'Properties chosen for architectural distinction, location quality, and permanent value — not volume.',
+    body:  'Properties chosen for architectural distinction, location quality, and permanent value, not volume.',
   },
   {
     title: 'Editorial Presentation',
@@ -21,7 +21,7 @@ const pillars = [
   },
   {
     title: 'Honest Representation',
-    body:  'Every detail verified. Precise descriptions. Clear pricing. No exaggeration, no pressure, no fabricated claims.',
+    body:  'Precise descriptions and clear pricing, with no pressure. CasaNova is a concept, so every home shown here is a sample.',
   },
 ]
 

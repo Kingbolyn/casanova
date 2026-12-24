@@ -99,13 +99,13 @@ function PropertyCard({ property, className, priority = false }: PropertyCardPro
 
           {/* Price — top right */}
           <p
-            className="absolute top-4 right-4 font-display font-light"
+            className="absolute top-4 right-4 font-display px-3 py-1 rounded-full"
             style={{
-              zIndex:        2,
-              fontSize:      'var(--type-small)',
-              color:         'var(--color-accent-base)',
-              letterSpacing: 'var(--tracking-tight)',
-              lineHeight:    1,
+              zIndex:          2,
+              fontSize:        'var(--type-base)',
+              color:           'var(--color-accent-light)',
+              backgroundColor: 'var(--color-overlay-dark)',
+              lineHeight:      1.2,
             }}
           >
             {priceLabel}
@@ -120,7 +120,7 @@ function PropertyCard({ property, className, priority = false }: PropertyCardPro
               className="font-body"
               style={{
                 fontSize:      'var(--type-caption)',
-                color:         'rgba(255,255,255,0.5)',
+                color:         'rgba(255,255,255,0.8)',
                 letterSpacing: 'var(--tracking-wide)',
                 marginBottom:  '4px',
               }}

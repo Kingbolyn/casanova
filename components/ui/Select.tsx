@@ -40,12 +40,12 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
           id={inputId}
           className={cn(
             'w-full h-12 pl-4 pr-10 font-body text-base appearance-none cursor-pointer',
-            'bg-[--color-surface-white] text-[--color-text-primary]',
-            'border border-[--color-border-default] rounded-[--radius-sm]',
+            'bg-(--color-surface-white) text-(--color-text-primary)',
+            'border border-(--color-border-default) rounded-(--radius-sm)',
             'transition-colors',
-            'focus:outline-none focus:border-[--color-border-accent]',
+            'focus:outline-none focus:border-(--color-border-accent)',
             'disabled:opacity-40 disabled:cursor-not-allowed',
-            error ? 'border-[--color-error-base]' : '',
+            error ? 'border-(--color-error-base)' : '',
             className
           )}
           style={{

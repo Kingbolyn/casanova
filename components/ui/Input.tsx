@@ -43,13 +43,13 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           id={inputId}
           className={cn(
             'w-full h-12 font-body text-base',
-            'bg-[--color-surface-white] text-[--color-text-primary]',
-            'border border-[--color-border-default] rounded-[--radius-sm]',
-            'placeholder:text-[--color-text-disabled]',
+            'bg-(--color-surface-white) text-(--color-text-primary)',
+            'border border-(--color-border-default) rounded-(--radius-sm)',
+            'placeholder:text-(--color-text-disabled)',
             'transition-colors',
-            'focus:outline-none focus:border-[--color-border-accent]',
+            'focus:outline-none focus:border-(--color-border-accent)',
             'disabled:opacity-40 disabled:cursor-not-allowed',
-            error ? 'border-[--color-error-base]' : '',
+            error ? 'border-(--color-error-base)' : '',
             icon ? 'pl-11 pr-4' : 'px-4',
             className
           )}

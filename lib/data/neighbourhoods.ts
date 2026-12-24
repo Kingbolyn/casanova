@@ -1,4 +1,6 @@
-﻿export type LifestyleRating =
+﻿import { propertiesInNeighbourhood } from '@/lib/data/properties'
+
+export type LifestyleRating =
   | 'Urban Premium'
   | 'Exclusive Residential'
   | 'Ultra-Premium Exclusive'
@@ -85,7 +87,7 @@ export const neighbourhoods: Neighbourhood[] = [
       "People choose Victoria Island because it resolves what most of Lagos cannot: proximity to everything, without the sacrifice of quality. The finest restaurants are here. The international schools. The business district. The beach clubs. For a certain type of Lagosian, the one who works hard, moves fast, and wants to return home to something that matches the life they have built, Victoria Island is the answer.",
     ],
     atAGlance: {
-      propertyCount:   2,
+      propertyCount:   propertiesInNeighbourhood('victoria-island').length,
       priceRange:      '$3.5M to $5.5M',
       security:        'Very High',
       familyFriendly:  true,
@@ -154,7 +156,7 @@ export const neighbourhoods: Neighbourhood[] = [
       "Ikoyi is for people who have already proven what they wanted to prove. What they want, and what Ikoyi delivers with unusual consistency, is peace. The reliable peace of a neighbourhood where the streets are maintained, the neighbours are discreet, and the sound at midnight is wind in mature trees.",
     ],
     atAGlance: {
-      propertyCount:   2,
+      propertyCount:   propertiesInNeighbourhood('ikoyi').length,
       priceRange:      '$4M to $8M',
       security:        'Premium',
       familyFriendly:  true,
@@ -223,7 +225,7 @@ export const neighbourhoods: Neighbourhood[] = [
       "There are fewer than a handful of properties available at any given time on Banana Island. The owners do not sell because they need to. Each transaction is a notable event in the Lagos property market. To own here is to own at the summit of what Lagos residential real estate represents.",
     ],
     atAGlance: {
-      propertyCount:   2,
+      propertyCount:   propertiesInNeighbourhood('banana-island').length,
       priceRange:      '$5M to $12M',
       security:        'Maximum',
       familyFriendly:  true,
@@ -291,7 +293,7 @@ export const neighbourhoods: Neighbourhood[] = [
       'Lekki attracts a different demographic than Ikoyi. Not less successful, different. These are professionals in their thirties and forties who are building, rather than resting on, what they have achieved. The energy of the neighbourhood reflects this: more restaurants, more new businesses, more construction. Lekki is not finished. That is exactly why a certain kind of buyer finds it compelling.',
     ],
     atAGlance: {
-      propertyCount:   2,
+      propertyCount:   propertiesInNeighbourhood('lekki').length,
       priceRange:      '$1.5M to $3.5M',
       security:        'High',
       familyFriendly:  true,
@@ -358,7 +360,7 @@ export const neighbourhoods: Neighbourhood[] = [
       "Maitama's pace is Abuja's pace: deliberately unhurried. This is a city designed for governance, not commerce. Evenings in Maitama are genuinely quiet. Weekends are genuinely peaceful. For people who come from Lagos, this is either the selling point or the drawback depending entirely on where they are in their life.",
     ],
     atAGlance: {
-      propertyCount:   1,
+      propertyCount:   propertiesInNeighbourhood('maitama').length,
       priceRange:      '$2M to $5M',
       security:        'Premium',
       familyFriendly:  true,
@@ -425,7 +427,7 @@ export const neighbourhoods: Neighbourhood[] = [
       "Asokoro is not a neighbourhood for people who are building their position. It is for people who have already built it and have arrived at the stage where what they value most is the quality of the silence. The silence here is high quality. It is the silence of a neighbourhood that has nothing to prove and nowhere to be except where it already is.",
     ],
     atAGlance: {
-      propertyCount:   1,
+      propertyCount:   propertiesInNeighbourhood('asokoro').length,
       priceRange:      '$3M to $7M',
       security:        'Maximum',
       familyFriendly:  true,

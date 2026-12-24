@@ -11,18 +11,7 @@ export const organizationSchema = {
   name: SITE_NAME,
   url: BASE_URL,
   description:
-    'Premium real estate discovery platform presenting exceptional properties across Nigeria.',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Lagos',
-    addressCountry: 'NG',
-  },
-  contactPoint: {
-    '@type': 'ContactPoint',
-    email: 'hello@casanova.ng',
-    telephone: '+234 (0) 800 000 0000',
-    contactType: 'customer service',
-  },
+    'A concept property website designed and built by Apex Code Studio. The homes shown are samples.',
 }
 
 export const websiteSchema = {

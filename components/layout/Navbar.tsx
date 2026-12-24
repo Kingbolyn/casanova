@@ -34,15 +34,15 @@ function Navbar() {
     }
   }, [mobileOpen])
 
-
-  const isHome = pathname === '/'
+  /* Every page opens on a dark header, so the bar is light until it gains its white fill */
+  const onDark = !scrolled
 
   return (
     <>
       <header
         className={cn(
           'fixed top-0 left-0 right-0',
-          scrolled ? 'bg-[--color-surface-white] shadow-[--shadow-2]' : 'bg-transparent'
+          scrolled ? 'bg-(--color-surface-white) shadow-(--shadow-2)' : 'bg-transparent'
         )}
         style={{
           zIndex: 'var(--z-nav)',
@@ -60,22 +60,36 @@ function Navbar() {
             style={{ height: scrolled ? '72px' : '88px', transition: 'height var(--dur-standard) var(--ease-standard)' }}
             aria-label="Primary navigation"
           >
-            {/* Logo */}
-            <Link
-              href="/"
-              className="font-display font-light tracking-tight"
-              style={{
-                fontSize: 'var(--type-h5)',
-                color: isHome && !scrolled ? 'var(--color-text-inverse)' : 'var(--color-text-primary)',
-                transition: 'color var(--dur-micro) var(--ease-standard)',
-              }}
-              aria-label="CasaNova Home"
-            >
-              CasaNova
-            </Link>
+            {/* Logo + concept label */}
+            <div className="flex items-center gap-3 shrink-0">
+              <Link
+                href="/"
+                className="font-display font-light tracking-tight"
+                style={{
+                  fontSize: 'var(--type-h5)',
+                  color: onDark ? 'var(--color-text-inverse)' : 'var(--color-text-primary)',
+                  transition: 'color var(--dur-micro) var(--ease-standard)',
+                }}
+                aria-label="CasaNova Home"
+              >
+                CasaNova
+              </Link>
+              <span
+                className="font-body font-medium uppercase text-[10px]"
+                style={{
+                  paddingLeft:   '12px',
+                  borderLeft:    '1px solid var(--color-accent-base)',
+                  letterSpacing: 'var(--tracking-widest)',
+                  color:         onDark ? 'rgba(255,255,255,0.8)' : 'var(--color-text-secondary)',
+                  transition:    'color var(--dur-micro) var(--ease-standard)',
+                }}
+              >
+                Concept
+              </span>
+            </div>
 
             {/* Desktop nav */}
-            <ul className="hidden md:flex items-center gap-10 list-none" role="list">
+            <ul className="hidden lg:flex items-center gap-6 xl:gap-10 list-none" role="list">
               {primaryNav.map((item) => {
                 const active = pathname.startsWith(item.href)
                 return (
@@ -86,7 +100,7 @@ function Navbar() {
                       style={{
                         paddingTop: '5px',
                         paddingBottom: '5px',
-                        color: isHome && !scrolled
+                        color: onDark
                           ? active ? 'var(--color-text-inverse)' : 'rgba(255,255,255,0.85)'
                           : active ? 'var(--color-text-primary)' : 'var(--color-text-secondary)',
                         transitionDuration: 'var(--dur-micro)',
@@ -110,7 +124,7 @@ function Navbar() {
             </ul>
 
             {/* Search + CTA */}
-            <div className="hidden md:flex items-center gap-4">
+            <div className="hidden lg:flex items-center gap-4 shrink-0">
               {/* Search trigger */}
               <button
                 onClick={() => setSearchOpen(true)}
@@ -119,7 +133,7 @@ function Navbar() {
                   background: 'none',
                   border: 'none',
                   cursor: 'pointer',
-                  color: isHome && !scrolled ? 'rgba(255,255,255,0.7)' : 'var(--color-text-muted)',
+                  color: onDark ? 'rgba(255,255,255,0.7)' : 'var(--color-text-muted)',
                   padding: '4px',
                   display: 'flex',
                   alignItems: 'center',
@@ -131,11 +145,11 @@ function Navbar() {
                 </svg>
               </button>
               <Button
-                variant={isHome && !scrolled ? 'secondary' : 'primary'}
+                variant={onDark ? 'secondary' : 'primary'}
                 size="sm"
                 onClick={() => router.push('/contact')}
                 style={
-                  isHome && !scrolled
+                  onDark
                     ? {
                         borderColor: 'rgba(255,255,255,0.5)',
                         color: 'var(--color-text-inverse)',
@@ -151,7 +165,7 @@ function Navbar() {
             {/* Mobile search + toggle */}
             <button
               ref={hamburgerRef}
-              className="flex md:hidden flex-col justify-center items-center gap-1.5 w-11 h-11"
+              className="flex lg:hidden flex-col justify-center items-center gap-1.5 w-11 h-11"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
@@ -161,7 +175,7 @@ function Navbar() {
                 <m.span
                   key={i}
                   className="block w-6 h-px origin-center"
-                  style={{ backgroundColor: isHome && !scrolled ? 'var(--color-text-inverse)' : 'var(--color-text-primary)' }}
+                  style={{ backgroundColor: onDark ? 'var(--color-text-inverse)' : 'var(--color-text-primary)' }}
                   animate={
                     mobileOpen
                       ? i === 0 ? { rotate: 45,  y: 8,  opacity: 1 }
@@ -182,7 +196,7 @@ function Navbar() {
         {mobileOpen ? (
           <m.div
             key="mobile-backdrop"
-            className="fixed inset-0 md:hidden"
+            className="fixed inset-0 lg:hidden"
             style={{ backgroundColor: 'rgba(10,10,10,0.55)', zIndex: 'calc(var(--z-nav) - 1)' }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -201,7 +215,7 @@ function Navbar() {
             key="mobile-drawer"
             ref={mobileMenuRef}
             id="mobile-menu"
-            className="fixed top-0 right-0 bottom-0 md:hidden flex flex-col overflow-y-auto"
+            className="fixed top-0 right-0 bottom-0 lg:hidden flex flex-col overflow-y-auto"
             style={{
               width: 'min(90vw, 420px)',
               backgroundColor: '#F7F4EF',
@@ -411,8 +425,8 @@ function Navbar() {
                     lineHeight: 2.2,
                   }}
                 >
-                  <div>hello@casanova.ng</div>
-                  <div>+234 (0) 800 000 0000</div>
+                  <div>A concept by Apex Code Studio.</div>
+                  <div>The homes are samples.</div>
                 </div>
                 {/* Social icons — shown only when profiles are live */}
               </m.div>

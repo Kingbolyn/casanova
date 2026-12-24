@@ -8,6 +8,7 @@ import { Container } from '@/components/layout/Container'
 import { Heading, Body, Label, Caption } from '@/components/ui/Typography'
 import { FadeIn } from '@/components/motion/FadeIn'
 import { StaggerChildren, StaggerItem } from '@/components/motion/StaggerChildren'
+import { propertiesInNeighbourhood } from '@/lib/data/properties'
 
 const neighbourhoods = [
   {
@@ -15,7 +16,6 @@ const neighbourhoods = [
     city:        'Lagos',
     description: 'The financial and social heartbeat of Lagos. Waterfront living, world-class dining, and proximity to everything that matters.',
     image:       'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=800&q=80',
-    listings:    12,
     slug:        'victoria-island',
   },
   {
@@ -23,7 +23,6 @@ const neighbourhoods = [
     city:        'Lagos',
     description: 'Nigeria\'s most prestigious address. A private island of manicured estates, quiet roads, and absolute exclusivity.',
     image:       'https://images.unsplash.com/photo-1599809275671-b5942cabc7a2?w=800&q=80',
-    listings:    8,
     slug:        'banana-island',
   },
   {
@@ -31,7 +30,6 @@ const neighbourhoods = [
     city:        'Abuja',
     description: 'Abuja\'s diplomatic quarter. Tree-lined streets, generous plots, and an atmosphere of calm authority.',
     image:       'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80',
-    listings:    6,
     slug:        'maitama',
   },
 ]
@@ -54,13 +52,15 @@ function NeighbourhoodSection() {
 
         <StaggerChildren stagger={0.1}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" style={{ gap: 'var(--grid-gap-md)' }}>
-            {neighbourhoods.map((n) => (
+            {neighbourhoods.map((n) => {
+              const count = propertiesInNeighbourhood(n.slug).length
+              return (
               <StaggerItem key={n.slug}>
                 <Link href={`/neighbourhoods/${n.slug}`} className="group block">
                   <article>
                     {/* Image */}
                     <div
-                      className="relative overflow-hidden rounded-[--radius-lg] mb-5"
+                      className="relative overflow-hidden rounded-(--radius-lg) mb-5"
                       style={{ aspectRatio: '4 / 3' }}
                     >
                       <m.div
@@ -99,7 +99,7 @@ function NeighbourhoodSection() {
                         {n.name}
                       </h3>
                       <Caption color="tertiary" className="shrink-0 mt-1">
-                        {n.listings} listings
+                        {count} {count === 1 ? 'listing' : 'listings'}
                       </Caption>
                     </div>
                     <Body size="sm" color="secondary" className="line-clamp-2">
@@ -108,7 +108,8 @@ function NeighbourhoodSection() {
                   </article>
                 </Link>
               </StaggerItem>
-            ))}
+              )
+            })}
           </div>
         </StaggerChildren>
       </Container>
