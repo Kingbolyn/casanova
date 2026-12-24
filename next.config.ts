@@ -6,7 +6,8 @@ import type { NextConfig } from 'next'
 //   script-src  'unsafe-inline' — required: Next.js injects inline hydration scripts
 //   style-src   'unsafe-inline' — required: Tailwind v4 + inline style props
 //   img-src     data:           — Next.js generates base64 blur placeholders
-//   img-src     https://images.unsplash.com — all property and neighbourhood imagery
+//   img-src     https://images.unsplash.com — property and neighbourhood imagery
+//   img-src     https://images.pexels.com — Victoria Island and Banana Island photos
 //   frame-src   https://www.openstreetmap.org — PropertyMap OSM iframe (TASK-016)
 //   connect-src 'self'          — fetch() calls to /api/contact and /api/enquiry
 //
@@ -17,7 +18,7 @@ const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: https://images.unsplash.com",
+  "img-src 'self' data: https://images.unsplash.com https://images.pexels.com",
   "frame-src https://www.openstreetmap.org",
   "connect-src 'self'",
   "font-src 'self'",
@@ -54,6 +55,10 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'images.unsplash.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.pexels.com',
       },
     ],
     formats: ['image/avif', 'image/webp'],

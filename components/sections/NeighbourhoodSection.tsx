@@ -15,14 +15,14 @@ const neighbourhoods = [
     name:        'Victoria Island',
     city:        'Lagos',
     description: 'The financial and social heartbeat of Lagos. Waterfront living, world-class dining, and proximity to everything that matters.',
-    image:       'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=800&q=80',
+    image:       'https://images.pexels.com/photos/37405043/pexels-photo-37405043.jpeg?auto=compress&cs=tinysrgb&w=1200',
     slug:        'victoria-island',
   },
   {
     name:        'Banana Island',
     city:        'Lagos',
     description: 'Nigeria\'s most prestigious address. A private island of manicured estates, quiet roads, and absolute exclusivity.',
-    image:       'https://images.unsplash.com/photo-1599809275671-b5942cabc7a2?w=800&q=80',
+    image:       'https://images.pexels.com/photos/41353364/pexels-photo-41353364.jpeg?auto=compress&cs=tinysrgb&w=1200',
     slug:        'banana-island',
   },
   {

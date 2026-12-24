@@ -67,7 +67,7 @@ export default function NeighbourhoodsIndexPage() {
       <main aria-label="CasaNova Neighbourhoods">
         <NeighbourhoodHero
           variant="index"
-          image="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80"
+          image="https://images.pexels.com/photos/37405043/pexels-photo-37405043.jpeg?auto=compress&cs=tinysrgb&w=1920"
           focalY="35%"
           eyebrow="Our Neighbourhoods"
           heading="Every remarkable home begins with a remarkable place."

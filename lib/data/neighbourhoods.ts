@@ -76,8 +76,8 @@ export const neighbourhoods: Neighbourhood[] = [
     city:       'Lagos',
     state:      'Lagos State',
     country:    'Nigeria',
-    heroImage:  'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80',
-    cardImage:  'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=75',
+    heroImage:  'https://images.pexels.com/photos/37405043/pexels-photo-37405043.jpeg?auto=compress&cs=tinysrgb&w=1920',
+    cardImage:  'https://images.pexels.com/photos/37405043/pexels-photo-37405043.jpeg?auto=compress&cs=tinysrgb&w=1200',
     tagline:    'Where Lagos does business and decides to stay.',
     heroFocalY: '35%',
     character: [
@@ -134,7 +134,7 @@ export const neighbourhoods: Neighbourhood[] = [
     seo: {
       metaTitle:       'Victoria Island, Lagos',
       metaDescription: "Where Lagos does business and decides to stay. Discover premium residences on Victoria Island, the city's most connected and prestigious address.",
-      ogImage:         'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80',
+      ogImage:         'https://images.pexels.com/photos/37405043/pexels-photo-37405043.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop',
     },
   },
 
@@ -214,8 +214,8 @@ export const neighbourhoods: Neighbourhood[] = [
     city:       'Lagos',
     state:      'Lagos State',
     country:    'Nigeria',
-    heroImage:  'https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=1600&q=80',
-    cardImage:  'https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=800&q=75',
+    heroImage:  'https://images.pexels.com/photos/41353364/pexels-photo-41353364.jpeg?auto=compress&cs=tinysrgb&w=1920',
+    cardImage:  'https://images.pexels.com/photos/41353364/pexels-photo-41353364.jpeg?auto=compress&cs=tinysrgb&w=1200',
     tagline:    "Lagos's most private address. Some things are earned.",
     heroFocalY: '40%',
     character: [
@@ -271,7 +271,7 @@ export const neighbourhoods: Neighbourhood[] = [
     seo: {
       metaTitle:       'Banana Island, Lagos',
       metaDescription: "Lagos's most private address. Discover ultra-premium residences on Banana Island, West Africa's most exclusive residential enclave.",
-      ogImage:         'https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=1200&q=80',
+      ogImage:         'https://images.pexels.com/photos/41353364/pexels-photo-41353364.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop',
     },
   },
 

@@ -89,7 +89,7 @@ export default function TermsPage() {
                 derivative works without express written consent.
               </p>
               <p>
-                Property photography comes from Unsplash and does not show the sample homes. Enquiries about specific image rights should be directed to{' '}
+                Property photography comes from Unsplash and does not show the sample homes. The Victoria Island and Banana Island photographs are by Fawaz Onakoya and Taiwo Samson, from Pexels. Enquiries about specific image rights should be directed to{' '}
                 <a href="mailto:hello@apexcodestudio.com.ng" style={{ color: 'var(--color-accent-base)' }}>
                   hello@apexcodestudio.com.ng
                 </a>.
