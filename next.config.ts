@@ -10,6 +10,7 @@ import type { NextConfig } from 'next'
 //   img-src     https://images.pexels.com — Victoria Island and Banana Island photos
 //   frame-src   https://www.openstreetmap.org — PropertyMap OSM iframe (TASK-016)
 //   connect-src 'self'          — fetch() calls to /api/contact and /api/enquiry
+//   connect-src https://api.emailjs.com: form delivery (lib/emailjs.ts)
 //
 // Upgrade path: replace 'unsafe-inline' for scripts with nonce-based CSP
 // in V1.1 when a nonce middleware is added. Style unsafe-inline is harder to
@@ -20,7 +21,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://images.unsplash.com https://images.pexels.com",
   "frame-src https://www.openstreetmap.org",
-  "connect-src 'self'",
+  "connect-src 'self' https://api.emailjs.com",
   "font-src 'self'",
   "media-src 'self'",
   "object-src 'none'",

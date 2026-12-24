@@ -18,6 +18,11 @@ export function sanitize(value: unknown): string {
   return value.replace(/<[^>]*>/g, '').trim()
 }
 
+/** Collapse line breaks, for values that end up in an email subject or header */
+export function singleLine(value: string): string {
+  return value.replace(/\s+/g, ' ').trim()
+}
+
 /** Validate a contact form payload */
 export function validateContact(body: unknown): ValidationResult {
   const errors: ValidationError[] = []

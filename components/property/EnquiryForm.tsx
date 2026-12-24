@@ -5,6 +5,7 @@ import { m, AnimatePresence } from 'framer-motion'
 import { Button } from '@/components/ui/Button'
 import { Heading, Body, Label } from '@/components/ui/Typography'
 import { DUR, EASE } from '@/lib/motion'
+import { sendEmail, type EmailParams } from '@/lib/emailjs'
 
 interface EnquiryFormProps {
   propertyTitle: string
@@ -91,9 +92,14 @@ function EnquiryForm({ propertyTitle, propertyId, priceLabel }: EnquiryFormProps
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify(payload),
       })
-      const data = await res.json() as { success: boolean; errors?: { field: string; message: string }[]; error?: string }
+      const data = await res.json() as { success: boolean; errors?: { field: string; message: string }[]; error?: string; email?: EmailParams }
 
       if (data.success) {
+        if (data.email && !(await sendEmail(data.email))) {
+          setErrors({ form: 'Your enquiry was not sent. Please try again later.' })
+          setState('error')
+          return
+        }
         setState('success')
         return
       }

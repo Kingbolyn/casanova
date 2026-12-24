@@ -107,7 +107,7 @@ export default function PrivacyPage() {
               <ul>
                 <li><strong>Vercel:</strong> hosting and edge infrastructure (USA)</li>
                 <li><strong>Google Analytics 4:</strong> anonymised usage analytics (USA)</li>
-                <li><strong>Resend:</strong> transactional email delivery (USA)</li>
+                <li><strong>EmailJS and Gmail:</strong> delivery of the messages you send through our forms</li>
               </ul>
               <p>
                 Each of these providers maintains their own privacy policies and data processing agreements.

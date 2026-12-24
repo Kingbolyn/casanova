@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/Input'
 import { Textarea } from '@/components/ui/Textarea'
 import { Button } from '@/components/ui/Button'
 import { DUR, EASE } from '@/lib/motion'
+import { sendEmail, type EmailParams } from '@/lib/emailjs'
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 
@@ -67,9 +68,14 @@ export function ContactForm() {
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify(payload),
       })
-      const data = await res.json() as { success: boolean; errors?: { field: string; message: string }[]; error?: string }
+      const data = await res.json() as { success: boolean; errors?: { field: string; message: string }[]; error?: string; email?: EmailParams }
 
       if (data.success) {
+        if (data.email && !(await sendEmail(data.email))) {
+          setErrors({ form: 'Your message was not sent. Please try again later.' })
+          setStatus('error')
+          return
+        }
         setStatus('success')
         return
       }

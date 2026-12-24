@@ -3,7 +3,7 @@
 Luxury real estate platform for the Nigerian market. Built on Next.js 16, deployed on Vercel.
 
 **Live:** `https://casanova.ng` (target domain)  
-**Stack:** Next.js 16 · React 19 · TypeScript · Tailwind v4 · Framer Motion 12 · Resend
+**Stack:** Next.js 16 · React 19 · TypeScript · Tailwind v4 · Framer Motion 12 · EmailJS
 
 ---
 
@@ -15,7 +15,7 @@ npm install
 
 # 2. Set up environment variables
 cp .env.example .env.local
-# Fill in RESEND_API_KEY and CONTACT_EMAIL — see .env.example for all variables
+# Fill in the three NEXT_PUBLIC_EMAILJS_ variables listed below
 
 # 3. Run the development server
 npm run dev
@@ -31,13 +31,14 @@ All variables are documented in [`.env.example`](.env.example).
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `RESEND_API_KEY` | Yes | Transactional email via Resend |
-| `CONTACT_EMAIL` | Yes | Destination address for form submissions |
+| `NEXT_PUBLIC_EMAILJS_SERVICE_ID` | Yes | EmailJS service that sends form messages |
+| `NEXT_PUBLIC_EMAILJS_CONTACT_TEMPLATE_ID` | Yes | EmailJS contact template (sets the recipient and Reply-To) |
+| `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` | Yes | EmailJS public key |
 | `NEXT_PUBLIC_SITE_URL` | Yes | Canonical URL and OG metadata |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Sprint 2 | Google Analytics 4 |
 | `NEXT_PUBLIC_MAPBOX_TOKEN` | Sprint 2 | Interactive map tiles (replaces OSM embed) |
 
-**Security rule:** `RESEND_API_KEY` is server-only. It must never appear in client-side code or be prefixed `NEXT_PUBLIC_`.
+**Security rule:** only the EmailJS public key belongs here. The EmailJS private key must never be added to this project.
 
 ---
 
@@ -85,7 +86,7 @@ npx tsc --noEmit   # TypeScript type-check only
 
 - **Static-first.** All property, neighbourhood, and collection pages are statically generated via `generateStaticParams`. The only server-rendered routes are the two API handlers.
 - **No external map API key required.** Sprint 1 uses an OpenStreetMap iframe embed (`components/property/PropertyMap.tsx`). To upgrade to Mapbox in Sprint 2, only that file changes.
-- **Email delivery.** The server-side API routes (`/api/contact`, `/api/enquiry`) send mail through Resend. The browser never touches the API key.
+- **Email delivery.** The API routes (`/api/contact`, `/api/enquiry`) check and rate limit each message, then the browser sends it through EmailJS (`lib/emailjs.ts`).
 - **Reduced motion.** `useReducedMotion()` from Framer Motion gates all infinite/parallax JS animations. The global CSS `prefers-reduced-motion` rule handles CSS transitions only.
 - **WCAG 2.2 AA.** Focus rings, touch targets (44px minimum), semantic landmark regions, and `aria-live` status messages are implemented throughout.
 

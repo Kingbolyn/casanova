@@ -1,10 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { Resend } from 'resend'
-import { validateEnquiry, sanitize } from '@/lib/validation'
+import { validateEnquiry, sanitize, singleLine } from '@/lib/validation'
 import { checkRateLimit } from '@/lib/rate-limit'
-import { enquiryEmailHtml, enquiryEmailText } from '@/lib/email-templates'
-
-const CONTACT_EMAIL = process.env.CONTACT_EMAIL ?? 'hello@casanova.ng'
+import type { EmailParams } from '@/lib/emailjs'
 
 const MIN_SUBMIT_MS = 2000
 
@@ -60,41 +57,39 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   }
 
   // 6. Sanitize
-  const name          = sanitize(b.name)
+  const name          = singleLine(sanitize(b.name))
   const email         = sanitize(b.email)
-  const phone         = sanitize(b.phone)
+  const phone         = singleLine(sanitize(b.phone))
   const message       = sanitize(b.message)
-  const propertyTitle = sanitize(b.propertyTitle)
-  const propertyId    = sanitize(b.propertyId)
+  const propertyTitle = singleLine(sanitize(b.propertyTitle))
+  const propertyId    = singleLine(sanitize(b.propertyId))
   const timestamp     = new Date().toLocaleString('en-NG', {
     timeZone: 'Africa/Lagos',
     dateStyle: 'full',
     timeStyle: 'short',
   })
 
-  // 7. Send
-  // Resend reports a rejected email in `error` instead of throwing, and the client
-  // throws when the key is missing. Both must reach the visitor as a failure.
-  try {
-    const resend = new Resend(process.env.RESEND_API_KEY)
-    const { error } = await resend.emails.send({
-      from:    'CasaNova <contact@casanova.ng>',
-      to:      [CONTACT_EMAIL],
-      replyTo: email,
-      subject: `Enquiry: ${propertyTitle}`,
-      html:    enquiryEmailHtml({ name, email, phone, message, propertyTitle, propertyId, timestamp }),
-      text:    enquiryEmailText({ name, email, phone, message, propertyTitle, propertyId, timestamp }),
-    })
-    if (error) throw new Error(`${error.name}: ${error.message}`)
-  } catch (err) {
-    console.error('[enquiry/route] Resend error:', err)
-    return NextResponse.json(
-      { success: false, error: 'Your enquiry was not sent. Please try again later.' },
-      { status: 502 }
-    )
+  // 7. Hand the checked enquiry back for the browser to send through EmailJS.
+  // Only this response carries `email`, so a silently accepted bot sends nothing.
+  const topic = `CasaNova enquiry: ${propertyTitle}`
+  const mail: EmailParams = {
+    from_name:       name,
+    from_email:      email,
+    project_type:    topic,
+    budget_range:    'Not asked',
+    timeline:        'Not asked',
+    message: [
+      `Sample home: ${propertyTitle} (${propertyId})`,
+      `Phone: ${phone || 'Not provided'}`,
+      '',
+      message || 'No message written.',
+    ].join('\n'),
+    subject:         topic,
+    submission_date: timestamp,
+    form_source:     'CasaNova concept site, property enquiry form',
   }
 
-  return NextResponse.json({ success: true })
+  return NextResponse.json({ success: true, email: mail })
 }
 
 export function GET(): NextResponse {
